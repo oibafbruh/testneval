@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Auth } from '../services/auth';
 import { debounceTime } from 'rxjs/operators';
@@ -11,9 +11,12 @@ import { debounceTime } from 'rxjs/operators';
   styleUrl: './login.css',
 })
 export class Login {
+  private fb = inject(FormBuilder);
+  private auth = inject(Auth);
+
   loginForm: FormGroup;
 
-  constructor(private fb: FormBuilder, private auth: Auth) {
+  constructor() {
     this.loginForm = this.fb.group({
       username: ['', [Validators.required, Validators.minLength(3)]]
     });

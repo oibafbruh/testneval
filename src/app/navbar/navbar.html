@@ -1,0 +1,8 @@
+@if (auth.currentUser$ | async; as user) {
+      <nav>
+        Welcome, {{ user }}!
+        <button (click)="auth.logout()">Logout</button>
+      </nav>
+    } @else {
+      <nav>Please log in</nav>
+    }
